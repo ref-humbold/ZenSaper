@@ -283,7 +283,9 @@ export class GameBoardComponent implements AfterViewInit {
 
           for (const np of newPositions) {
             if (
-              this.fieldsGrid[np.row][np.column].status() === FieldStatus.Hidden &&
+              [FieldStatus.Hidden, FieldStatus.Question].includes(
+                this.fieldsGrid[np.row][np.column].status()
+              ) &&
               !this.fieldsGrid[np.row][np.column].hasBomb
             ) {
               queue.push(np);
